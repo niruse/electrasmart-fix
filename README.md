@@ -71,6 +71,11 @@ The built-in integration takes over with the same entities.
   fields get defaults instead of raising `KeyError`.
 - `manifest.json`: adds `version`, `issue_tracker`, and this repository as
   documentation, which custom integrations require.
+- `translations/en.json`: the setup form's error texts ("Failed to connect",
+  "Invalid authentication", "Unexpected error", "Device is already configured")
+  are written out. Core fills them in from shared texts when it builds its
+  translations; a custom integration's file is loaded as it is, so the form
+  showed the raw `[%key:...%]` references instead.
 
 All other files are unchanged copies of `homeassistant/components/electrasmart`.
 
